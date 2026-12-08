@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<base href="../"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Mãe, você está convidada"/>
+<meta property="og:description" content="Christmas Girls Night, 19/12 às 20h. Toque para abrir seu convite."/>
+<meta property="og:image" content="https://gegisants.github.io/convite-geovanna/previa-mae.jpg"/>
+<meta property="og:url" content="https://gegisants.github.io/convite-geovanna/mae/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Geovanna · Birthday Edition</title>
+<meta name="description" content="Convite especial: Girls Night de Natal."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{ --l:#fdddd4; --d:#f4c6c0; --red:#7d0909; }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:repeating-linear-gradient(90deg,var(--l) 0 26px,var(--d) 26px 52px);
+    display:grid;place-items:center;overflow:hidden;font-family:'Playfair Display',serif;
+  }
+  #stage{position:relative;display:grid;place-items:center;width:100vw;height:100svh}
+
+  #c{display:block;width:auto;height:auto;max-width:100vw;max-height:100svh;
+    opacity:0;cursor:pointer;border-radius:2px;transform-origin:center 46%}
+  #c.ready{opacity:1;animation:nasce 1.5s cubic-bezier(.2,.8,.25,1) both}
+  #c.abrindo{animation:abreEnvelope 1.2s ease-in forwards;pointer-events:none}
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+  #flash{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 46%,rgba(255,250,235,.98) 0,rgba(255,226,206,.7) 38%,rgba(255,226,206,0) 72%)}
+  #flash.go{animation:clarao .95s ease-out}
+
+  @keyframes nasce{
+    0%{opacity:0;transform:translateY(46px) scale(.8);filter:blur(7px)}
+    60%{opacity:1;filter:blur(0)}
+    80%{transform:translateY(-6px) scale(1.012)}
+    100%{opacity:1;transform:none;filter:none}
+  }
+  @keyframes abreEnvelope{
+    0%{transform:scale(1);opacity:1;filter:brightness(1)}
+    8%{transform:translate(-5px,3px) scale(1.012)}
+    16%{transform:translate(6px,-4px) scale(1.022);filter:brightness(1.25)}
+    24%{transform:translate(-5px,-3px) scale(1.03)}
+    32%{transform:translate(4px,4px) scale(1.04)}
+    40%{transform:translate(-3px,2px) scale(1.05);opacity:1;filter:brightness(1.1)}
+    100%{transform:translateY(-34px) scale(1.34);opacity:0;filter:brightness(1.5)}
+  }
+  @keyframes clarao{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+  @keyframes cartaSobe{
+    0%{opacity:0;transform:translateY(90px) scale(.78) rotate(-1.5deg)}
+    60%{opacity:1;transform:translateY(-8px) scale(1.025) rotate(.3deg)}
+    100%{opacity:1;transform:none}
+  }
+  @keyframes cartaBrilho{
+    0%{box-shadow:0 0 0 0 rgba(255,214,160,0)}
+    35%{box-shadow:0 0 60px 14px rgba(255,214,160,.75)}
+    100%{box-shadow:0 18px 44px rgba(125,9,9,.22)}
+  }
+  @keyframes brilhoVarre{
+    from{transform:translateX(-130%) skewX(-18deg)}
+    to{transform:translateX(330%) skewX(-18deg)}
+  }
+  @keyframes aparece{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes hintIn{from{opacity:0}to{opacity:1}}
+  @keyframes pulse{50%{transform:translateX(-50%) translateY(-4px)}}
+
+  .hint{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);opacity:0;
+    font-family:'Playfair Display';font-style:italic;font-size:clamp(.95rem,4.2vw,1.2rem);
+    color:#7d0909;background:rgba(255,247,243,.82);padding:9px 18px;border-radius:40px;
+    box-shadow:0 6px 16px rgba(125,9,9,.18);white-space:nowrap;pointer-events:none;
+    animation:hintIn .6s ease 1.7s both,pulse 1.9s ease-in-out 2.3s infinite}
+  .hint.gone{animation:none;opacity:0;transition:opacity .4s}
+
+  .confirm{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%) translateY(16px);
+    opacity:0;pointer-events:none;transition:opacity .6s ease,transform .6s ease;
+    display:flex;flex-direction:column;align-items:center;gap:6px}
+  .confirm.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+  .cbtn{font-family:'Playfair Display';font-style:italic;font-weight:600;font-size:clamp(1rem,4.4vw,1.25rem);
+    color:#fff6f2;border:none;cursor:pointer;background:linear-gradient(135deg,#9e1221,#6d0808);
+    padding:12px 26px;border-radius:40px;box-shadow:0 10px 22px rgba(109,8,8,.4)}
+  .cbtn:active{transform:scale(.96)}
+  .cmsg{font-family:'Playfair Display';font-style:italic;font-size:1.05rem;color:#7d0909;
+    background:rgba(255,247,243,.9);padding:6px 14px;border-radius:30px;opacity:0;transition:.4s}
+  .cmsg.show{opacity:1}
+  .wa{font-family:'Playfair Display';font-size:.85rem;color:#7d0909;text-decoration:none;border-bottom:1px solid;opacity:0}
+  .wa.show{opacity:1}
+
+  .carta{display:none;position:relative;overflow:hidden;width:min(420px,calc(100vw - 28px));margin:18px auto 8px;
+    background:#fdf2e9;border:1px solid #8e2e39;padding:6px;color:#7a2430}
+  .carta::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);
+    transform:translateX(-130%) skewX(-18deg)}
+  .carta-miolo{border:1px solid #8e2e39;padding:28px 22px 32px;text-align:center}
+  .coracao{width:22px;height:22px;margin:0 auto 12px;color:#8e2e39}
+  .coracao svg{width:100%;height:100%;display:block}
+  .edicao,.noite,.dress{font-style:normal;font-weight:500;letter-spacing:.22em;
+    text-transform:uppercase;font-size:11px;line-height:1.4}
+  .edicao{margin-bottom:14px}
+  .carta h1{font-weight:500;font-size:clamp(2.35rem,10vw,3.15rem);line-height:1.05;
+    color:#7d0909;margin-bottom:12px}
+  .recado{font-size:1.15rem;line-height:1.35;max-width:16em;margin:0 auto}
+  .traco{border:0;height:1px;width:74%;margin:16px auto;background:rgba(142,46,57,.45)}
+  .quando{font-weight:700;font-size:clamp(1.9rem,8vw,2.55rem);line-height:1;color:#7d0909;margin-bottom:10px}
+  .noite{margin-bottom:14px}
+  .programa{font-size:1.12rem;line-height:1.45}
+  .programa p+p{margin-top:2px}
+  .dress{margin-bottom:10px}
+  .traje{font-size:1.2rem;line-height:1.35}
+  .local{font-size:1.12rem;margin-top:12px}
+
+  body.aberto{height:auto;min-height:100%;overflow:auto}
+  body.aberto #stage{height:auto;min-height:100svh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:22px 0 32px}
+  body.aberto #c{display:none}
+  body.aberto .hint{display:none}
+  body.aberto .carta{display:block;
+    animation:cartaSobe .95s cubic-bezier(.2,.85,.25,1) both,cartaBrilho 1.6s ease-out both}
+  body.aberto .carta::after{animation:brilhoVarre 1.5s ease .55s both}
+  body.aberto .carta-miolo>*{animation:aparece .7s ease both;animation-delay:var(--d,0s)}
+  body.aberto .confirm{position:relative;left:auto;bottom:auto;transform:none;margin:16px auto 0}
+  body.aberto .confirm.show{transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .hint,#c.ready,#c.abrindo,body.aberto .carta,body.aberto .carta::after,body.aberto .carta-miolo>*{animation:none}
+    .hint{opacity:1}
+    .confirm{transition:none}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="941" height="1672"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <article class="carta" id="carta">
+    <div class="carta-miolo">
+      <div class="coracao" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M12 19s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z"/>
+        </svg>
+      </div>
+      <p class="edicao">Geovanna · Birthday Edition</p>
+      <h1>Dear <span id="dear">Amiga</span>,</h1>
+      <p class="recado">Uma noite especial para celebrar meu aniversário com você!</p>
+      <hr class="traco">
+      <p class="quando" id="quando">19/12 · 20h</p>
+      <p class="noite">Christmas Girls Night</p>
+      <div class="programa">
+        <p>Filme de romance de Natal</p>
+        <p>Pizza e drinks</p>
+        <p>Trocas e surpresas · Muita conversa</p>
+      </div>
+      <hr class="traco">
+      <p class="dress">Dress code</p>
+      <p class="traje">Christmas Pajamas</p>
+      <p class="traje">Pink, Red &amp; White</p>
+      <p class="local">Local: <span id="localTxt">Rua Gaspar José Raposo, 384</span></p>
+    </div>
+  </article>
+  <div class="hint" id="hint">toque para abrir</div>
+  <div class="confirm" id="confirm">
+    <button class="cbtn" id="cbtn">Confirmar presença</button>
+    <div class="cmsg" id="cmsg"></div>
+    <a class="wa" id="wa" target="_blank" rel="noopener">abrir o WhatsApp</a>
+  </div>
+  <div id="flash" aria-hidden="true"></div>
+</div>
+
+<script>
+/* ===== CONFIG =====
+   Número que recebe o "confirmo presença" (DDI + DDD + número, só dígitos). */
+const WHATSAPP = "5511954083231";
+const NOME_FIXO = "Mãe";
+const DIA = "19/12";
+const HORA = "20h";
+const LOCAL = "Rua Gaspar José Raposo, 384";
+
+/* nome pela URL: ...index.html?para=Leticia  (aceita ?nome=) */
+const prm = new URLSearchParams(location.search);
+let NOME = (prm.get('para') || prm.get('nome') || NOME_FIXO || 'amiga').trim();
+NOME = NOME.charAt(0).toUpperCase() + NOME.slice(1);
+document.title = NOME + " · Convite da Gi";
+document.getElementById('dear').textContent = NOME;
+document.getElementById('quando').textContent = DIA + " · " + HORA;
+document.getElementById('localTxt').textContent = LOCAL;
+
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IMGW=941, IMGH=1672;
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+const base=document.createElement('canvas'); base.width=IMGW; base.height=IMGH;
+const bx=base.getContext('2d');
+const img=new Image();
+
+/* desenha o convite personalizado (nome trocado, data escondida) numa camada base */
+function compose(){
+  bx.clearRect(0,0,IMGW,IMGH);
+  bx.drawImage(img,0,0,IMGW,IMGH);
+
+  // esconder o nome original: copiar listras limpas de uma linha vizinha e esticar por cima
+  patchStripes(150, 1138, 641, 116, 1131);
+  // esconder a data original (vai reaparecer ao abrir)
+  patchStripes(150, 1294, 641, 84, 1382);
+
+  // escrever o nome personalizado, no mesmo estilo (serifa itálica vermelha)
+  bx.fillStyle="rgb(125,7,9)";
+  bx.textAlign="center"; bx.textBaseline="middle";
+  let fs=96;
+  bx.font="italic 500 "+fs+"px 'Playfair Display'";
+  const maxW=560;
+  while(bx.measureText(NOME).width>maxW && fs>36){ fs-=2; bx.font="italic 500 "+fs+"px 'Playfair Display'"; }
+  bx.fillText(NOME, 470, 1196);
+}
+// copia 1px de listras limpas (srcY) e estica para cobrir o retângulo
+function patchStripes(x,y,w,h,srcY){ bx.drawImage(base, x,srcY,w,1, x,y,w,h); }
+
+/* ===== efeitos por cima de tudo ===== */
+const fx=document.getElementById('fx'), fxx=fx.getContext('2d');
+const flashEl=document.getElementById('flash');
+const BOLAS=['#ffffff','#fff6f8','#f4c3cd','#f3d48a','#ffe4ea'];
+const DOURADOS=['#f6dc9a','#ffe9b0','#fff3d0','#ffd98a'];
+let W=innerWidth, H=innerHeight;
+let flakes=[], parts=[], ondas=[], brilho=null;
+let alvo=0, vento=0;
+
+function fitFx(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  W=innerWidth; H=innerHeight;
+  fx.width=Math.round(W*dpr); fx.height=Math.round(H*dpr);
+  fxx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener('resize',fitFx);
+fitFx();
+
+function pick(l){ return l[(Math.random()*l.length)|0]; }
+
+function mkFlake(topo){
+  const z=0.45+Math.random()*0.55;
+  return {x:Math.random()*W, y:topo?-10-Math.random()*H*0.5:Math.random()*H, z,
+    r:(Math.random()*3+2)*z, s:(Math.random()*1.4+0.9)*(0.55+z*0.6), d:Math.random()*0.5-0.25,
+    t:Math.random()*6, rot:Math.random()*6, flake:Math.random()<0.5, cor:pick(BOLAS)};
+}
+function burst(x,y,n,forte){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*6.283, sp=(Math.random()*0.8+0.2)*(forte?16:9), k=Math.random();
+    parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3,life:1,dec:0.005+Math.random()*0.006,
+      r:Math.random()*6+3, rot:Math.random()*6, t:Math.random()*6,
+      tipo:k<0.34?'star':(k<0.62?'flake':'ball'), cor:k<0.34?pick(DOURADOS):pick(BOLAS)});
+  }
+}
+function onda(x,y,max,atraso){ ondas.push({x,y,r:0,max,atraso:atraso||0}); }
+function brilhoEm(x,y,max,forca){ brilho={x,y,max,forca,t:0}; }
+
+function desenhaFloco(g,x,y,r,rot){
+  g.save(); g.translate(x,y); g.rotate(rot); g.lineCap='round';
+  g.beginPath();
+  for(let i=0;i<6;i++){ g.rotate(Math.PI/3); g.moveTo(0,0); g.lineTo(0,-r); }
+  g.strokeStyle='rgba(150,70,90,.35)'; g.lineWidth=2.8; g.stroke();
+  g.strokeStyle='rgba(255,252,252,.97)'; g.lineWidth=1.4; g.stroke();
+  g.restore();
+}
+function desenhaBola(g,x,y,r,cor){
+  g.beginPath(); g.fillStyle=cor; g.arc(x,y,r,0,6.283); g.fill();
+  g.beginPath(); g.fillStyle='rgba(255,255,255,.75)'; g.arc(x-r*0.28,y-r*0.32,r*0.32,0,6.283); g.fill();
+}
+function desenhaEstrela(g,x,y,r,rot,cor){
+  g.save(); g.translate(x,y); g.rotate(rot);
+  g.beginPath();
+  for(let i=0;i<8;i++){ const a=i*Math.PI/4, rr=i%2?r*0.28:r; g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr); }
+  g.closePath();
+  g.globalAlpha*=0.35; g.fillStyle=cor; g.scale(1.7,1.7); g.fill(); g.scale(1/1.7,1/1.7);
+  g.globalAlpha/=0.35; g.fill();
+  g.restore();
+}
+
+function desenhaEfeitos(){
+  fxx.clearRect(0,0,W,H);
+
+  // neve de fundo: sobe até o alvo e, quando passa dele, os flocos de sobra somem ao sair da tela
+  if(flakes.length<alvo){
+    const n=Math.min(alvo-flakes.length, opened?7:1);
+    for(let i=0;i<n;i++) if(opened||Math.random()<0.35) flakes.push(mkFlake(true));
+  }
+  vento*=0.985;
+  for(let i=flakes.length-1;i>=0;i--){
+    const f=flakes[i];
+    f.t+=0.02; f.rot+=0.01;
+    f.y+=f.s; f.x+=f.d+Math.sin(f.t)*0.35*f.z+vento*f.z;
+    if(f.x<-12) f.x=W+12; else if(f.x>W+12) f.x=-12;
+    if(f.y>H+12){
+      if(flakes.length>alvo){ flakes.splice(i,1); continue; }
+      f.y=-12; f.x=Math.random()*W;
+    }
+    fxx.globalAlpha=0.35+f.z*0.65;
+    if(f.flake) desenhaFloco(fxx,f.x,f.y,f.r*2.1,f.rot);
+    else desenhaBola(fxx,f.x,f.y,f.r,f.cor);
+  }
+  fxx.globalAlpha=1;
+
+  // clarão dourado no lacre
+  if(brilho){
+    brilho.t+=0.022;
+    const t=brilho.t;
+    if(t>=1) brilho=null;
+    else{
+      const rr=ease(t)*brilho.max, al=(1-t)*(1-t)*0.95*brilho.forca;
+      const gr=fxx.createRadialGradient(brilho.x,brilho.y,0,brilho.x,brilho.y,Math.max(rr,1));
+      gr.addColorStop(0,'rgba(255,240,200,'+al+')');
+      gr.addColorStop(0.45,'rgba(255,205,190,'+(al*0.55)+')');
+      gr.addColorStop(1,'rgba(255,200,180,0)');
+      fxx.globalCompositeOperation='lighter';
+      fxx.fillStyle=gr; fxx.fillRect(0,0,W,H);
+      fxx.globalCompositeOperation='source-over';
+    }
+  }
+
+  // ondas de choque
+  for(let i=ondas.length-1;i>=0;i--){
+    const o=ondas[i];
+    if(o.atraso>0){ o.atraso--; continue; }
+    o.r+=(o.max-o.r)*0.075+1.5;
+    const a=1-o.r/o.max;
+    if(a<=0.02){ ondas.splice(i,1); continue; }
+    fxx.beginPath(); fxx.arc(o.x,o.y,o.r,0,6.283);
+    fxx.strokeStyle='rgba(255,238,214,'+(a*0.9)+')'; fxx.lineWidth=1+5*a; fxx.stroke();
+    fxx.beginPath(); fxx.arc(o.x,o.y,o.r*0.93,0,6.283);
+    fxx.strokeStyle='rgba(240,150,170,'+(a*0.5)+')'; fxx.lineWidth=1+2*a; fxx.stroke();
+  }
+
+  // explosão de neve, bolinhas e estrelas
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];
+    p.vy+=0.12; p.vx*=0.992; p.x+=p.vx; p.y+=p.vy; p.life-=p.dec; p.rot+=0.04; p.t+=0.2;
+    if(p.life<=0 || p.y>H+40){ parts.splice(i,1); continue; }
+    fxx.globalAlpha=Math.min(1,p.life*1.6);
+    if(p.tipo==='star') desenhaEstrela(fxx,p.x,p.y,p.r*(0.75+0.35*Math.sin(p.t)),p.rot,p.cor);
+    else if(p.tipo==='flake') desenhaFloco(fxx,p.x,p.y,p.r*1.7,p.rot);
+    else desenhaBola(fxx,p.x,p.y,p.r,p.cor);
+  }
+  fxx.globalAlpha=1;
+}
+
+/* ===== estado / abrir ===== */
+let opened=false, cartaAberta=false, reveal=0;
+const hint=document.getElementById('hint'), confirmEl=document.getElementById('confirm');
+
+function abrirConvite(){
+  if(opened) return; opened=true;
+  hint.classList.add('gone');
+  fitFx();
+  const b=cv.getBoundingClientRect();
+  const sx=b.left+b.width*0.5, sy=b.top+b.height*0.47;
+  const lado=Math.max(b.width,b.height*0.6);
+  if(!calmo) flashEl.classList.add('go');
+  brilhoEm(sx,sy,lado*0.95,1);
+  onda(sx,sy,lado*0.8,0); onda(sx,sy,lado*1.0,9); onda(sx,sy,lado*1.2,18);
+  burst(sx,sy,calmo?40:170,true);
+  vento=calmo?0:7;
+  alvo=calmo?50:260;
+  setTimeout(()=>{ alvo=calmo?30:150; },5200);
+  setTimeout(()=>{ alvo=calmo?24:90; },11000);
+  cv.classList.add('abrindo');
+  setTimeout(mostrarCarta, calmo?0:1150);
+}
+
+function mostrarCarta(){
+  document.body.classList.add('aberto');
+  cartaAberta=true;
+  document.querySelectorAll('.carta-miolo > *').forEach((el,i)=>el.style.setProperty('--d',(0.25+i*0.08)+'s'));
+  if(!calmo){
+    onda(W/2,H/2,Math.max(W,H)*0.7,0);
+    burst(W/2,H*0.25,70,false);
+    for(let i=0;i<60;i++){ const f=mkFlake(true); f.s*=2.2; flakes.push(f); }
+  }
+  setTimeout(()=>confirmEl.classList.add('show'),900);
+}
+cv.addEventListener('click', abrirConvite);
+
+/* confirmar presença */
+document.getElementById('cbtn').addEventListener('click',function(){
+  const texto="Oi Gi! Aqui é a "+NOME+", confirmando presença na sua Birthday Edition, dia "+DIA+" às "+HORA+".";
+  const m=document.getElementById('cmsg');
+  m.textContent="Presença confirmada. Te espero dia "+DIA+".";
+  m.classList.add('show');
+  if(!calmo){
+    const r=this.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top+r.height/2,90,true);
+    onda(r.left+r.width/2,r.top+r.height/2,Math.min(W,H)*0.6,0);
+    const antes=alvo; alvo=Math.max(alvo,200);
+    setTimeout(()=>{ alvo=antes; },3000);
+  }
+  if(!WHATSAPP) return;
+  const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(texto);
+  const a=document.getElementById('wa');
+  a.href=url; a.classList.add('show');
+  if(!window.open(url,'_blank')) location.href=url;
+});
+
+/* ===== texto que reaparece (dia + local) por cima do envelope ao abrir ===== */
+function drawReveal(a){
+  ctx.save(); ctx.globalAlpha=a; ctx.textAlign="center";
+  const dy=(1-a)*14;
+  ctx.fillStyle="#241018"; ctx.textBaseline="middle";
+  ctx.font="700 78px 'Playfair Display'";
+  ctx.fillText(DIA, 470, 1324+dy);
+  ctx.fillStyle="#6b0d16";
+  ctx.font="500 23px 'Playfair Display'";
+  ctx.letterSpacing="2px";
+  ctx.fillText(LOCAL.toUpperCase(), 470, 1374+dy);
+  ctx.letterSpacing="0px";
+  ctx.restore();
+}
+
+/* ===== loop ===== */
+function frame(){
+  if(!cartaAberta){
+    ctx.clearRect(0,0,IMGW,IMGH);
+    ctx.drawImage(base,0,0);
+    if(opened){ reveal=Math.min(1,reveal+0.02); drawReveal(ease(reveal)); }
+  }
+  desenhaEfeitos();
+  requestAnimationFrame(frame);
+}
+function ease(t){return 1-Math.pow(1-t,3);}
+
+/* ===== boot: o envelope nasce com a neve já caindo ===== */
+img.onload=async()=>{
+  try{ await document.fonts.load("italic 500 90px 'Playfair Display'"); await document.fonts.load("700 70px 'Playfair Display'"); }catch(e){}
+  compose();
+  alvo=calmo?24:70;
+  for(let i=0;i<(calmo?24:46);i++) flakes.push(mkFlake(false));
+  cv.classList.add('ready');
+  frame();
+  if(!calmo) setTimeout(()=>{
+    const b=cv.getBoundingClientRect();
+    brilhoEm(b.left+b.width*0.5,b.top+b.height*0.47,Math.max(b.width,b.height*0.6)*0.55,0.55);
+    burst(b.left+b.width*0.5,b.top+b.height*0.47,26,false);
+  },750);
+};
+img.onerror=()=>{ bx.fillStyle="#7d0909"; bx.fillText("não achei convite.png",80,120); cv.classList.add('ready'); };
+img.src="convite.png";
+</script>
+</body>
+</html>
